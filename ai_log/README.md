@@ -27,8 +27,8 @@ This is a factual record of the build session, in order.
    year + row position.
 4. **Features.** Bureau fields that start in 2012 (`mort_acc`, `tot_cur_bal`, …) were dropped, because
    they are 100% missing before 2012 and would let the model "see" the loan's age.
-5. **Leakage guard.** A FORBIDDEN list of post-issue columns, plus a unit test that changes every
-   payment/status field and checks that the features do not change.
+5. **Leakage guard.** A FORBIDDEN list of post-issue columns, plus a unit test that changes several
+   payment/status fields and checks that the features do not change.
 6. **Models.** Grade-only logistic regression (benchmark), logistic regression and random forest, tuned
    on a validation period with the test period used once. The first forest grid had its best value on
    the edge (depth 16), so the grid was widened to 20 (no change in the result).
@@ -53,9 +53,23 @@ This is a factual record of the build session, in order.
 
 ## What I kept, what I changed, what I checked (my notes)
 
-<!-- Write this section yourself, in your own words (the assignment requires it). Some prompts:
-     - Which of the agent's design choices did you question or change (cohort, features, strategies, the 20% cut-offs)?
-     - What did you verify by hand (e.g. recompute one loan's ROI from the raw columns, read the leakage list,
-       check the expected-loss formula against class notes)?
-     - Where was the agent wrong or did you have to push back?
-     - What would you do differently next time you work with a coding agent?  -->
+### What was kept
+
+This project keeps the time divide, 36-month experienced cohort, origination-only features, and comparison with LendingClub sub-grade. It also keeps the new portfolio calculations done according to professor's comments: expected credit loss, post-fee profit, other loan selection methods, stress test, and $10,000 portfolio simulation. All of that makes the model solve some real-world finance problem instead of just giving out the prediction score.
+
+### What changed
+
+Implementation relies on GitHub pinned mirror and full eligible population rather than Kaggle and the smaller sample suggested. The agent fixed employment tenure data type, deleted variables not available in past vintages, and excluded empty pools for grade-only strategy. This is the list of agent’s implementation rather than claimed manual fixes. In the document limitation discussion, the limitations were expanded to differentiate a split based on issue date and point-in-time backtest – some results may have not become known yet by 2014.
+
+### What was checked
+
+The Claude results report an updated-clone reproduction and successful unit tests, as shown in the above timeline. In a different review on December 8, ChatGPT made comparisons between the saved report numbers and `results/full/summary.md`, and the CSVs, ensured the allowlist contains 30 fields without any restricted names, and the guard fails on outcome and unknown columns. ChatGPT tested a synthetic charged-off loan of $10,000 in the cash flow function (ROI -65.8%, credit loss 75.5%), and validated the expected loss and expected profit formulas using the saved economics parameters. The saved portfolio profit amounts are ROI times $100,000. The full test suite was not re-run independently at that point due to missing `pyreadr`.
+
+### What to improve next time
+
+The following phase should include the financial goal, rules, and dates for label availability prior to deployment, as well as hand calculated sample problems along with automation testing. The model may perform well yet not even ask the correct question. Specifically, loan maturity and known outcomes need to be treated just as much as the model’s AUC.
+
+
+## Follow-up agent review (December 8)
+
+**Agent:** ChatGPT. See the follow-up entry in [`prompts.md`](prompts.md). It prepared documentation drafts and a code walkthrough, reviewed saved outputs, and ran targeted calculation checks. It did not change the modeling code, regenerate the full results, or push to GitHub. The student is responsible for reviewing and rewriting the written material and confirming the final repository runs.
