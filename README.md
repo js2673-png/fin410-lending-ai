@@ -128,8 +128,9 @@ final status.
 
 ## Reproduce everything from a fresh clone
 
-Tested on Linux with Python 3.11, 3.13 and 3.14. All three give identical numbers. You need about 1 GB
-of free RAM, internet access (to download the 59 MB of data), and no API keys or accounts.
+Tested from a fresh clone with Python 3.12 (full run) and with Python 3.11, 3.13 and 3.14 (quick run).
+Every reported number was identical. You need about 1 GB of free RAM, internet access (to download the
+59 MB of data), and no API keys or accounts. Python 3.11–3.14 all work with the pinned versions.
 
 ```bash
 git clone <this-repo-url> fin410-lending-ai
@@ -147,7 +148,7 @@ The first run downloads the data into `data/raw/` and builds `data/processed/loa
 Each run rewrites its own `results/<mode>/` folder: `summary.md` (all tables above), CSV files for every
 table, `run_info.json` (versions, timing, cohort counts) and `figures/`. To check reproducibility,
 compare your `results/full/summary.md` with the committed one, for example with `git diff results/`.
-Only the run time and the Python version in the first lines should differ.
+Only run times and the Python version line should differ.
 
 All randomness uses seed `410` (`src/lendingai/config.py`). All paths are relative to the repo folder.
 

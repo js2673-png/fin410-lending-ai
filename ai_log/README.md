@@ -47,7 +47,9 @@ This is a factual record of the build session, in order.
      (moved), and "$" signs read as math notation (escaped).
 9. **Reproducibility.** The newest library versions need Python ≥ 3.12, so the agent pinned versions
    that also install on 3.11 and 3.14. It ran the quick configuration on Python 3.11, 3.13 and 3.14 and
-   got identical summaries. It also re-ran everything from a fresh `git clone` before hand-off.
+   got identical summaries. It then cloned the repo into an empty folder, built a new Python 3.12
+   environment from `requirements.txt`, and re-ran the tests and both runs. Every reported number matched
+   the committed results (only run times differed).
 
 ## What I kept, what I changed, what I checked (my notes)
 
