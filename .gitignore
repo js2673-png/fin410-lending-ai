@@ -1,0 +1,11 @@
+# raw and processed data are downloaded/rebuilt by run_all.py
+data/raw/
+data/processed/
+# python / environments
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
