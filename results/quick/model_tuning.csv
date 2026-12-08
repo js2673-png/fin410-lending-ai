@@ -1,0 +1,5 @@
+model,params,valid_auc,seconds
+grade_only,-,0.6339007788433076,0.011473655700683594
+logistic,{'C_reg': 0.1},0.6549596789112775,0.2872946262359619
+logistic,{'C_reg': 1.0},0.6542012710761151,0.30683159828186035
+random_forest,"{'max_depth': 10, 'min_samples_leaf': 100, 'n_estimators': 150}",0.6617558867179363,1.7564258575439453

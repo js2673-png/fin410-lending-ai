@@ -1,0 +1,16 @@
+{
+  "logistic": {
+    "rate_low": 0.0967,
+    "rate_high": 0.1678,
+    "pd_low": 0.06923794650824754,
+    "er_high": 0.1149670068346211,
+    "pd_screen_high_rate": 0.21243502765279607
+  },
+  "random_forest": {
+    "rate_low": 0.0967,
+    "rate_high": 0.1678,
+    "pd_low": 0.07833842545494232,
+    "er_high": 0.11230397893805553,
+    "pd_screen_high_rate": 0.19216936895533385
+  }
+}

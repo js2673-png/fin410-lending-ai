@@ -1,0 +1,19 @@
+{
+  "mode": "quick",
+  "seconds": 17.7,
+  "seed": 410,
+  "python": "3.13.18",
+  "numpy": "2.3.5",
+  "pandas": "2.3.3",
+  "scikit-learn": "1.7.2",
+  "data_source": "kuhnrl30/LendingClubData@b9203b82a0a12609f9a75ab2d625d2bcf76ecc69",
+  "cohort_steps": {
+    "raw rows": 466345,
+    "36-month term": 337996,
+    "issued 2007-06..2014-09": 287976,
+    "meets current credit policy": 285538,
+    "final outcome (Fully Paid / Charged Off)": 285406
+  },
+  "loans_used": 71349,
+  "strategy_model": "random_forest"
+}
